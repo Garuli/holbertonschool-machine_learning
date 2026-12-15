@@ -36,5 +36,5 @@ def expectation(X, pi, m, S):
         g[i] = pi[i] * pdf(X, m[i], S[i])
     total = np.sum(g, axis=0)
     g = g / total
-    l = np.sum(np.log(total))
-    return g, l
+    log_like = np.sum(np.log(total))
+    return g, log_like
